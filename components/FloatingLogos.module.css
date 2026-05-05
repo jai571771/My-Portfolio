@@ -1,0 +1,48 @@
+.container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none; /* Let clicks pass through to the buttons */
+}
+
+.logo {
+  position: absolute;
+  color: var(--text-primary);
+  opacity: 0.08; /* Increased opacity from 0.04 for better visibility */
+  filter: grayscale(100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.float1 { animation: float1 10s ease-in-out infinite; }
+.float2 { animation: float2 14s ease-in-out infinite reverse; }
+.float3 { animation: float3 12s ease-in-out infinite; }
+.float4 { animation: float1 16s ease-in-out infinite reverse; }
+.float5 { animation: float2 11s ease-in-out infinite; }
+.float6 { animation: float3 18s ease-in-out infinite reverse; }
+
+@keyframes float1 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(8deg); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50% { transform: translateY(20px) translateX(20px) rotate(-6deg); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+  50% { transform: translateY(-20px) scale(1.1) rotate(4deg); }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    opacity: 0.02; /* Even more subtle on mobile to avoid clutter */
+  }
+}

@@ -1,0 +1,129 @@
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-7);
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: rgba(34, 197, 94, 0.1);
+  color: var(--accent-primary);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.title {
+  font-size: 2.75rem;
+  margin-bottom: var(--spacing-3);
+  color: var(--text-primary);
+}
+
+.description {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-3);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-5);
+}
+
+.statCard {
+  padding: var(--spacing-3);
+  text-align: center;
+  background-color: var(--bg-card);
+}
+
+.statNumber {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.statAccent {
+  color: var(--accent-primary);
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.imageWrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profileImageContainer {
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 4/5;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.profileImage {
+  border-radius: 24px;
+}
+
+.decorationCircle {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: rgba(34, 197, 94, 0.1);
+  z-index: 1;
+}
+
+.decorationDots {
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  width: 150px;
+  height: 150px;
+  background-image: radial-gradient(var(--border-light) 2px, transparent 2px);
+  background-size: 15px 15px;
+  z-index: 1;
+}
+
+@media (max-width: 992px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-5);
+  }
+  .imageWrapper {
+    order: -1;
+    margin-bottom: var(--spacing-4);
+  }
+  .placeholderImage {
+    aspect-ratio: 16/9;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
