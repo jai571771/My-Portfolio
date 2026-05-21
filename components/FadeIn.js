@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
 
-export default function FadeIn({ children, delay = 0 }) {
+export default function FadeIn({ children, delay = 0, className = '' }) {
   const [isVisible, setIsVisible] = useState(false);
   const domRef = useRef();
 
@@ -25,7 +25,7 @@ export default function FadeIn({ children, delay = 0 }) {
   return (
     <div
       ref={domRef}
-      className={`animate-fade-in-up ${isVisible ? 'is-visible' : ''}`}
+      className={`animate-fade-in-up ${isVisible ? 'is-visible' : ''} ${className}`}
       style={{
         animationPlayState: isVisible ? 'running' : 'paused',
         animationDelay: `${delay}ms`,
